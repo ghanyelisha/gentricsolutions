@@ -1,19 +1,44 @@
 import { site } from "@/lib/site";
+import { GENTRIC_MARK_PATH, GENTRIC_MARK_VIEWBOX } from "@/lib/brandMark";
 
-export function LogoMark({ size = 28 }: { size?: number }) {
+type Tone = "ink" | "white" | "lime";
+const tones: Record<Tone, string> = { ink: "#0f110d", white: "#ffffff", lime: "#d4f26a" };
+
+/** The Gentric "G" mark on its own. */
+export function LogoMark({ size = 28, tone = "ink", className }: { size?: number; tone?: Tone; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#0f110d" />
-      <path d="M22.5 11.2A8 8 0 1 0 24 16h-7.5" stroke="#d4f26a" strokeWidth="3" strokeLinecap="round" fill="none" />
-      <circle cx="16" cy="16" r="2.2" fill="#ffffff" />
+    <svg width={size} height={size} viewBox={GENTRIC_MARK_VIEWBOX} aria-hidden="true" className={className}>
+      <path fillRule="evenodd" fill={tones[tone]} d={GENTRIC_MARK_PATH} />
     </svg>
   );
 }
 
-export default function Logo() {
+/** The mark inside a rounded app tile (used for the favicon too). */
+export function LogoTile({ size = 32, variant = "dark" }: { size?: number; variant?: "dark" | "lime" }) {
+  const bg = variant === "dark" ? tones.ink : tones.lime;
+  const fg = variant === "dark" ? "lime" : "ink";
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.26,
+        background: bg,
+        display: "inline-grid",
+        placeItems: "center",
+        flex: "none",
+      }}
+    >
+      <LogoMark size={size * 0.72} tone={fg} />
+    </span>
+  );
+}
+
+export default function Logo({ tone = "ink" }: { tone?: Tone }) {
   return (
     <a href="#top" className="logo" aria-label={`${site.brandFull} home`}>
-      <LogoMark />
+      <LogoMark size={30} tone={tone} className="logo-mark" />
       <span>
         {site.brand}
         <em>Solutions</em>

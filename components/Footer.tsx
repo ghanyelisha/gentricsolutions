@@ -84,7 +84,7 @@ export default function Footer() {
             <nav key={c.title} aria-label={c.title}>
               <b>{c.title}</b>
               {c.links.map((l) => (
-                <a key={l} href="#top">
+                <a key={l} href={l === "Press kit" ? "/brand" : "#top"}>
                   {l}
                 </a>
               ))}
