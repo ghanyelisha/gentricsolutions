@@ -2,7 +2,7 @@
 
 A front-end-only marketing site for **Gentric Solutions**, a fictional AI workflow-automation product. Built with Next.js (App Router), TypeScript and CSS Modules. No backend, no UI library.
 
-Designed & built by **Ghany**.
+Designed & built by [**Ghany Elisha**](https://ghanyelisha.me/contact).
 
 ## Highlights
 

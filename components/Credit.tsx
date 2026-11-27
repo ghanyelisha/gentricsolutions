@@ -14,7 +14,7 @@ export default function Credit() {
   }, []);
 
   return (
-    <a href={site.credit.url} className={`${styles.credit} ${show ? styles.show : ""}`}>
+    <a href={site.credit.url} target="_blank" rel="noopener noreferrer" className={`${styles.credit} ${show ? styles.show : ""}`}>
       <span className={styles.dot} aria-hidden="true" />
       <span>
         {site.credit.role} <b>{site.credit.name}</b>
@@ -27,7 +27,7 @@ export function CreditLine() {
   return (
     <span>
       {site.credit.role}{" "}
-      <a href={site.credit.url} className={styles.inline}>
+      <a href={site.credit.url} target="_blank" rel="noopener noreferrer" className={styles.inline}>
         {site.credit.name}
       </a>
     </span>
