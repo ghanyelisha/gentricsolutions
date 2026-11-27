@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Bento from "@/components/Bento";
 import Logos from "@/components/Logos";
+import Stats from "@/components/Stats";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
         <Bento />
         <Logos />
+        <Stats />
       </main>
     </>
   );
