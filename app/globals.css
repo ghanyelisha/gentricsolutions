@@ -246,3 +246,30 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Viewport entry animations */
+.reveal {
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal:not(.is-in) {
+  opacity: 0;
+}
+
+.reveal-up:not(.is-in) {
+  transform: translateY(28px);
+}
+
+.reveal-scale:not(.is-in) {
+  transform: scale(0.96);
+  filter: blur(6px);
+}
+
+.reveal-left:not(.is-in) {
+  transform: translateX(-28px);
+}
+
+.reveal-right:not(.is-in) {
+  transform: translateX(28px);
+}
