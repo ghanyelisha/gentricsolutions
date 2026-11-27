@@ -3,13 +3,14 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import { Glyph } from "./Glyph";
+import AppIcon from "./AppIcon";
 import styles from "./Integrations.module.css";
 
 const apps = [
-  { g: "mail", c: "#5b8cff", name: "Inbox", text: "Read, label and draft replies to inbound mail." },
-  { g: "sheet", c: "#22c55e", name: "Spreadsheets", text: "Keep finance and ops sheets reconciled nightly." },
-  { g: "chat", c: "#ff8a6b", name: "Team chat", text: "Post summaries and ask for approvals in-thread." },
-  { g: "db", c: "#14b8a6", name: "Databases", text: "Query records safely with read-only defaults." },
+  { g: "gmail", name: "Gmail", text: "Read, label and draft replies to inbound mail." },
+  { g: "sheets", name: "Google Sheets", text: "Keep finance and ops sheets reconciled nightly." },
+  { g: "slack", name: "Slack", text: "Post summaries and ask for approvals in-thread." },
+  { g: "notion", name: "Notion", text: "Turn meeting notes into tasks with owners and dates." },
 ];
 
 const points = [
@@ -19,7 +20,7 @@ const points = [
 ];
 
 export default function Integrations() {
-  const [on, setOn] = useState<Record<string, boolean>>({ Inbox: true, Spreadsheets: true, "Team chat": false, Databases: true });
+  const [on, setOn] = useState<Record<string, boolean>>({ Gmail: true, "Google Sheets": true, Slack: false, Notion: true });
 
   return (
     <section className={`section ${styles.section}`}>
@@ -55,8 +56,8 @@ export default function Integrations() {
           </div>
           {apps.map((a) => (
             <div key={a.name} className={styles.row}>
-              <span className={styles.icon} style={{ color: a.c }}>
-                <Glyph name={a.g} />
+              <span className={styles.icon}>
+                <AppIcon name={a.g} size={22} />
               </span>
               <div className={styles.rowText}>
                 <b>{a.name}</b>

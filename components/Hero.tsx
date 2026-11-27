@@ -1,19 +1,22 @@
 import Reveal from "./Reveal";
-import { Glyph } from "./Glyph";
+import AppIcon from "./AppIcon";
 import styles from "./Hero.module.css";
 
 const orbitApps = [
-  { ring: 1, angle: 20, color: "#5b8cff", glyph: "mail", label: "Mail" },
-  { ring: 1, angle: 160, color: "#ff8a6b", glyph: "chat", label: "Chat" },
-  { ring: 1, angle: 270, color: "#0f110d", glyph: "doc", label: "Docs" },
-  { ring: 2, angle: 60, color: "#22c55e", glyph: "sheet", label: "Sheets" },
-  { ring: 2, angle: 125, color: "#a78bfa", glyph: "cal", label: "Calendar" },
-  { ring: 2, angle: 215, color: "#f59e0b", glyph: "bolt", label: "Triggers" },
-  { ring: 2, angle: 320, color: "#ec4899", glyph: "video", label: "Meetings" },
-  { ring: 3, angle: 10, color: "#14b8a6", glyph: "db", label: "Database" },
-  { ring: 3, angle: 100, color: "#0f110d", glyph: "code", label: "API" },
-  { ring: 3, angle: 190, color: "#5b8cff", glyph: "cloud", label: "Storage" },
-  { ring: 3, angle: 250, color: "#ff8a6b", glyph: "crm", label: "CRM" },
+  { ring: 1, angle: 20, icon: "gmail" },
+  { ring: 1, angle: 140, icon: "slack" },
+  { ring: 1, angle: 260, icon: "docs" },
+  { ring: 2, angle: 50, icon: "calendar" },
+  { ring: 2, angle: 115, icon: "sheets" },
+  { ring: 2, angle: 200, icon: "drive" },
+  { ring: 2, angle: 290, icon: "zoom" },
+  { ring: 2, angle: 335, icon: "notion" },
+  { ring: 3, angle: 10, icon: "cloud" },
+  { ring: 3, angle: 80, icon: "asana" },
+  { ring: 3, angle: 160, icon: "meet" },
+  { ring: 3, angle: 215, icon: "figma" },
+  { ring: 3, angle: 250, icon: "trello" },
+  { ring: 3, angle: 300, icon: "github" },
 ];
 
 const notifications = [
@@ -53,9 +56,9 @@ export default function Hero() {
             {orbitApps
               .filter((a) => a.ring === r)
               .map((a) => (
-                <div key={a.label} className={styles.node} style={{ ["--a" as string]: `${a.angle}deg` }}>
-                  <span className={styles.app} style={{ color: a.color }}>
-                    <Glyph name={a.glyph} />
+                <div key={a.icon} className={styles.node} style={{ ["--a" as string]: `${a.angle}deg` }}>
+                  <span className={styles.app}>
+                    <AppIcon name={a.icon} size={22} />
                   </span>
                 </div>
               ))}

@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import { Glyph } from "./Glyph";
+import AppIcon from "./AppIcon";
 import styles from "./Bento.module.css";
 
 const dots = Array.from({ length: 13 * 15 }, (_, i) => {
@@ -17,14 +17,9 @@ export default function Bento() {
       <div className={styles.grid}>
         <Reveal className={`${styles.cell} ${styles.integrations}`} delay={0}>
           <div className={styles.chips}>
-            {[
-              { g: "mail", c: "#5b8cff" },
-              { g: "sheet", c: "#22c55e" },
-              { g: "chat", c: "#ff8a6b" },
-              { g: "cal", c: "#a78bfa" },
-            ].map((x) => (
-              <span key={x.g} style={{ color: x.c }}>
-                <Glyph name={x.g} />
+            {["gmail", "slack", "sheets", "calendar"].map((n) => (
+              <span key={n}>
+                <AppIcon name={n} size={20} />
               </span>
             ))}
           </div>
