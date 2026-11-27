@@ -1,0 +1,58 @@
+.box {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(360px circle at var(--mx) var(--my), rgba(212, 242, 106, 0.45), transparent 70%),
+    var(--sheet);
+  padding: clamp(56px, 9vw, 112px) 24px;
+  text-align: center;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.inner h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  max-width: 14ch;
+}
+
+.inner p {
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.inner small {
+  font-size: 12.5px;
+  color: var(--muted);
+}

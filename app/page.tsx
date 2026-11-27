@@ -10,6 +10,7 @@ import Pricing from "@/components/Pricing";
 import CustomBanner from "@/components/CustomBanner";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
+import FinalCta from "@/components/FinalCta";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <CustomBanner />
         <Testimonials />
         <Faq />
+        <FinalCta />
       </main>
     </>
   );
