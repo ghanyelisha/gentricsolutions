@@ -173,10 +173,13 @@
 }
 
 .title span {
-  background: linear-gradient(100deg, var(--ink) 15%, #5d7a1c 55%, var(--ink-2) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  white-space: nowrap;
+  background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 1.1s var(--ease) 0.7s;
+}
+
+:global(.is-in).title span {
+  background-size: 100% 100%;
 }
 
 .lede {
@@ -300,5 +303,22 @@
   }
   .note {
     translate: calc((var(--i) - 1) * 8px) calc(var(--i) * 62px);
+  }
+}
+
+@media (max-width: 640px) {
+  .noteBody p,
+  .noteBody small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 420px) {
+  .ratings i,
+  .ratings span:last-child {
+    display: none;
   }
 }

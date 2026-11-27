@@ -78,7 +78,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal as="h1" className={styles.title} delay={80}>
-          Put your busywork on autopilot with <span>intelligent AI agents</span>
+          Put your busywork on autopilot with intelligent <span>AI agents</span>
         </Reveal>
 
         <Reveal as="p" className={styles.lede} delay={160}>
