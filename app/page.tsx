@@ -1,3 +1,10 @@
+import Navbar from "@/components/Navbar";
+
 export default function Home() {
-  return <main>Gentric Solutions</main>;
+  return (
+    <>
+      <Navbar />
+      <main id="top" />
+    </>
+  );
 }
