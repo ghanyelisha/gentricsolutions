@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Logo from "./Logo";
 import Reveal from "./Reveal";
+import { CreditLine } from "./Credit";
 import { site } from "@/lib/site";
 import styles from "./Footer.module.css";
 
@@ -105,6 +106,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} {site.brandFull}. All rights reserved.</span>
+          <CreditLine />
           <span className={styles.legal}>
             <a href="#top">Terms of service</a>
             <a href="#top">Privacy policy</a>

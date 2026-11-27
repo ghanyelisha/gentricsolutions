@@ -12,6 +12,7 @@ import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
+import Credit from "@/components/Credit";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
+      <Credit />
     </>
   );
 }
