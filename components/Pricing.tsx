@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Reveal from "./Reveal";
 import styles from "./Pricing.module.css";
 
@@ -35,6 +36,9 @@ function Check() {
 }
 
 export default function Pricing() {
+  const [yearly, setYearly] = useState(false);
+  const priceOf = (m: number) => (yearly ? Math.round(m * 0.8) : m);
+
   return (
     <section id="pricing" className="section">
       <div className="container">
@@ -47,6 +51,21 @@ export default function Pricing() {
           </Reveal>
           <Reveal as="p" delay={160}>
             Pick the plan that fits your team today. Change or cancel any time.
+          </Reveal>
+          <Reveal className={styles.toggleWrap} delay={220}>
+            <span className={!yearly ? styles.active : ""}>Monthly</span>
+            <button
+              id="billing-toggle"
+              role="switch"
+              aria-checked={yearly}
+              aria-label="Bill yearly"
+              className={styles.toggle}
+              onClick={() => setYearly((v) => !v)}
+            >
+              <i />
+            </button>
+            <span className={yearly ? styles.active : ""}>Yearly</span>
+            <em className={styles.save}>Save 20%</em>
           </Reveal>
         </div>
 
@@ -61,8 +80,10 @@ export default function Pricing() {
                 {p.featured && <span className={styles.popular}>Most popular</span>}
               </div>
               <p className={styles.price}>
-                <span className="tnum">${p.monthly}</span>
-                <small>/ month</small>
+                <span key={`${p.name}-${yearly}`} className={`tnum ${styles.flip}`}>
+                  ${priceOf(p.monthly)}
+                </span>
+                <small>{yearly ? "/ month, billed yearly" : "/ month"}</small>
               </p>
               <a href="#cta" className={`btn ${p.featured ? "btn-lime" : "btn-dark"} ${styles.cta}`}>
                 Get started
