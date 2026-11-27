@@ -4,6 +4,7 @@ import Bento from "@/components/Bento";
 import Logos from "@/components/Logos";
 import Stats from "@/components/Stats";
 import Features from "@/components/Features";
+import Integrations from "@/components/Integrations";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <Logos />
         <Stats />
         <Features />
+        <Integrations />
       </main>
     </>
   );
