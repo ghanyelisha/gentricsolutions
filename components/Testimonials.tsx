@@ -5,11 +5,11 @@ import Reveal from "./Reveal";
 import styles from "./Testimonials.module.css";
 
 const quotes = [
-  { name: "Dr. Amara Lewis", role: "Clinic Operations Lead", c: "#d4f26a", text: "Before Gentric, our front desk spent hours a day on referrals and reminders. Now the agent handles intake and the team spends that time with patients." },
-  { name: "Marcus Ortega", role: "Head of Finance, Brightpath", c: "#c7d7ff", text: "Month-end close went from six days to two. Every reconciliation the agent makes is logged, so audit prep is no longer a fire drill." },
-  { name: "Priya Nair", role: "Support Director, Kestrel", c: "#ffd9cc", text: "We tried three tools before this one. Gentric was the first that fitted how we already worked instead of making us rebuild everything." },
-  { name: "Tom Asante", role: "COO, Northwind Logistics", c: "#e9d5ff", text: "The approval rules are what sold us. Small refunds go straight through, anything larger lands in my queue with a summary." },
-  { name: "Lena Fischer", role: "RevOps Manager, Lumen Labs", c: "#d4f26a", text: "Lead routing used to break every time someone went on holiday. It just runs now, and I get a short report every Monday." },
+  { img: "/avatars/amara.jpg", name: "Dr. Amara Lewis", role: "Clinic Operations Lead", c: "#d4f26a", text: "Before Gentric, our front desk spent hours a day on referrals and reminders. Now the agent handles intake and the team spends that time with patients." },
+  { img: "/avatars/marcus.jpg", name: "Marcus Ortega", role: "Head of Finance, Brightpath", c: "#c7d7ff", text: "Month-end close went from six days to two. Every reconciliation the agent makes is logged, so audit prep is no longer a fire drill." },
+  { img: "/avatars/priya.jpg", name: "Priya Nair", role: "Support Director, Kestrel", c: "#ffd9cc", text: "We tried three tools before this one. Gentric was the first that fitted how we already worked instead of making us rebuild everything." },
+  { img: "/avatars/tom.jpg", name: "Tom Asante", role: "COO, Northwind Logistics", c: "#e9d5ff", text: "The approval rules are what sold us. Small refunds go straight through, anything larger lands in my queue with a summary." },
+  { img: "/avatars/lena.jpg", name: "Lena Fischer", role: "RevOps Manager, Lumen Labs", c: "#d4f26a", text: "Lead routing used to break every time someone went on holiday. It just runs now, and I get a short report every Monday." },
 ];
 
 export default function Testimonials() {
@@ -61,13 +61,7 @@ export default function Testimonials() {
               </svg>
               <p className={styles.quote}>{q.text}</p>
               <div className={styles.who}>
-                <span style={{ background: q.c }}>
-                  {q.name
-                    .replace("Dr. ", "")
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")}
-                </span>
+                <img src={q.img} alt={q.name} width={40} height={40} loading="lazy" style={{ background: q.c }} />
                 <div>
                   <b>{q.name}</b>
                   <small>{q.role}</small>

@@ -41,16 +41,16 @@ function WorkflowMock() {
 
 function TeamMock() {
   const pins = [
-    { t: "AM", c: "#d4f26a", x: "18%", y: "52%" },
-    { t: "DK", c: "#c7d7ff", x: "40%", y: "22%" },
-    { t: "SR", c: "#ffd9cc", x: "62%", y: "48%" },
-    { t: "JO", c: "#e9d5ff", x: "82%", y: "20%" },
+    { t: "AM", img: "/avatars/ama.jpg", c: "#d4f26a", x: "18%", y: "52%" },
+    { t: "DK", img: "/avatars/daniel.jpg", c: "#c7d7ff", x: "40%", y: "22%" },
+    { t: "SR", img: "/avatars/sara.jpg", c: "#ffd9cc", x: "62%", y: "48%" },
+    { t: "JO", img: "/avatars/jo.jpg", c: "#e9d5ff", x: "82%", y: "20%" },
   ];
   return (
     <div className={styles.team}>
       {pins.map((p, i) => (
         <span key={p.t} className={styles.pin} style={{ left: p.x, top: p.y, ["--d" as string]: `${i * 0.4}s` }}>
-          <i style={{ background: p.c }}>{p.t}</i>
+          <img src={p.img} alt="" width={38} height={38} loading="lazy" style={{ background: p.c }} />
         </span>
       ))}
       <span className={styles.teamTag}>Ops squad · 4 online</span>

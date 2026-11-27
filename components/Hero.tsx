@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import AppIcon from "./AppIcon";
+import { LogoTile } from "./Logo";
 import styles from "./Hero.module.css";
 
 const orbitApps = [
@@ -20,9 +21,9 @@ const orbitApps = [
 ];
 
 const notifications = [
-  { initials: "AM", tone: "#d4f26a", ink: "#0f110d", who: "Ama Mensah", what: "approved", target: "Q4 vendor invoices", when: "2 min ago", tag: "Finance agent" },
-  { initials: "DK", tone: "#c7d7ff", ink: "#0f110d", who: "Daniel Kim", what: "shipped", target: "Onboarding flow v3", when: "8 min ago", tag: "Product ops" },
-  { initials: "AI", tone: "#0f110d", ink: "#d4f26a", who: "Gentric agent", what: "triaged", target: "48 support tickets", when: "just now", tag: "Support desk" },
+  { img: "/avatars/ama.jpg", initials: "AM", tone: "#d4f26a", ink: "#0f110d", who: "Ama Mensah", what: "approved", target: "Q4 vendor invoices", when: "2 min ago", tag: "Finance agent" },
+  { img: "/avatars/daniel.jpg", initials: "DK", tone: "#c7d7ff", ink: "#0f110d", who: "Daniel Kim", what: "shipped", target: "Onboarding flow v3", when: "8 min ago", tag: "Product ops" },
+  { img: "", initials: "AI", tone: "#0f110d", ink: "#d4f26a", who: "Gentric agent", what: "triaged", target: "48 support tickets", when: "just now", tag: "Support desk" },
 ];
 
 function Arrow() {
@@ -102,9 +103,11 @@ export default function Hero() {
         <Reveal className={styles.stack} variant="scale" delay={340}>
           {notifications.map((n, i) => (
             <div key={n.target} className={styles.note} style={{ ["--i" as string]: i }}>
-              <span className={styles.avatar} style={{ background: n.tone, color: n.ink }}>
-                {n.initials}
-              </span>
+              {n.img ? (
+                <img className={styles.avatar} src={n.img} alt={n.who} width={36} height={36} loading="lazy" />
+              ) : (
+                <LogoTile size={36} variant="dark" />
+              )}
               <div className={styles.noteBody}>
                 <p>
                   <b>{n.who}</b> {n.what} <b>{n.target}</b>

@@ -79,13 +79,11 @@ export default function Bento() {
           </h3>
           <div className={styles.people} aria-hidden="true">
             {[
-              { t: "SR", c: "#ffd9cc", top: "18%", left: "62%" },
-              { t: "JO", c: "#d4f26a", top: "54%", left: "80%" },
-              { t: "LP", c: "#c7d7ff", top: "64%", left: "52%" },
+              { t: "SR", img: "/avatars/sara.jpg", c: "#ffd9cc", top: "18%", left: "62%" },
+              { t: "JO", img: "/avatars/jo.jpg", c: "#d4f26a", top: "54%", left: "80%" },
+              { t: "LP", img: "/avatars/leo.jpg", c: "#c7d7ff", top: "64%", left: "52%" },
             ].map((p) => (
-              <span key={p.t} style={{ background: p.c, top: p.top, left: p.left }}>
-                {p.t}
-              </span>
+              <img key={p.t} src={p.img} alt="" width={40} height={40} loading="lazy" style={{ background: p.c, top: p.top, left: p.left }} />
             ))}
             <svg viewBox="0 0 200 120" preserveAspectRatio="none">
               <path d="M128 30 C 150 60, 160 70, 165 75 M 128 30 C 120 60, 110 70, 108 82" />

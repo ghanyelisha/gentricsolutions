@@ -236,6 +236,8 @@
 }
 
 .avatar {
+  object-fit: cover;
+  display: block;
   flex: none;
   width: 36px;
   height: 36px;

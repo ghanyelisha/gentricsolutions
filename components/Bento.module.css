@@ -267,7 +267,8 @@
   inset: 0;
 }
 
-.people span {
+.people img {
+  object-fit: cover;
   position: absolute;
   z-index: 1;
   width: 40px;
@@ -283,15 +284,15 @@
   transition: transform 0.5s var(--ease);
 }
 
-.support:hover .people span:nth-child(1) {
+.support:hover .people img:nth-child(1) {
   transform: translate(-6px, -6px);
 }
 
-.support:hover .people span:nth-child(2) {
+.support:hover .people img:nth-child(2) {
   transform: translate(6px, -4px);
 }
 
-.support:hover .people span:nth-child(3) {
+.support:hover .people img:nth-child(3) {
   transform: translate(-4px, 6px);
 }
 

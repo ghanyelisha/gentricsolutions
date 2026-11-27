@@ -205,7 +205,9 @@
   background: linear-gradient(var(--line-2), transparent);
 }
 
-.pin i {
+.pin img {
+  display: block;
+  object-fit: cover;
   display: grid;
   place-items: center;
   width: 38px;
