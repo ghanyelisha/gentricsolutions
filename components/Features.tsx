@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import AnalyticsChart from "./AnalyticsChart";
 import { Glyph } from "./Glyph";
+import AppIcon from "./AppIcon";
 import styles from "./Features.module.css";
 
 function WorkflowMock() {
@@ -8,7 +9,7 @@ function WorkflowMock() {
     <div className={styles.flow}>
       <div className={styles.flowTop}>
         <span className={styles.node}>
-          <Glyph name="mail" />
+          <AppIcon name="gmail" size={36} title="Gmail" />
           <small>New invoice email</small>
         </span>
         <span className={styles.link} />
