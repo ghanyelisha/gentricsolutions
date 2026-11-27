@@ -32,6 +32,16 @@ npm run build
 npm start
 ```
 
+## Brand
+
+The Gentric G mark was traced to vector from the original logo. Variations live in `public/brand` (ink, white and lime marks, dark and lime app icons, and a lockup) and are shown at `/brand`. The favicon is `app/icon.svg`.
+
+## Credits
+
+- App logos: [Iconify "logos" set](https://github.com/gilbarbara/logos) by Gil Barbara (CC0). The Google Docs and Sheets tiles are drawn by hand.
+- Profile photos: [randomuser.me](https://randomuser.me) stock portraits, stored in `public/avatars`.
+- Third-party logos belong to their owners and are shown only as sample integrations.
+
 ## Customise
 
 Branding, contact details and the designer credit live in `lib/site.ts`. Colours, fonts and spacing are tokens at the top of `app/globals.css`.
@@ -49,6 +59,8 @@ components/
   Faq, FinalCta, Footer, Credit, Reveal, Counter, Glyph, Logo
 lib/
   site.ts         brand + credit config
+  brandMark.ts    traced G mark path
+  appIcons.ts     app logo SVG data
 ```
 
 All companies, people, quotes and figures on the page are fictional sample content.
