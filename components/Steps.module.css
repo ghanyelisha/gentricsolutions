@@ -1,0 +1,240 @@
+.section {
+  background: var(--sheet);
+  border-block: 1px solid var(--line);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 10px 24px;
+  border-radius: var(--radius-l);
+  background: var(--sheet-2);
+  border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--sheet);
+  box-shadow: var(--shadow-m);
+}
+
+.card h3 {
+  margin-top: 10px;
+  padding-inline: 12px;
+  font-size: 19px;
+}
+
+.card p {
+  margin-top: 6px;
+  padding-inline: 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.badge {
+  margin: 18px 12px 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+}
+
+.card:hover .badge {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.stage {
+  width: 100%;
+  height: 240px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+
+.mock {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mockTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.sso {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  transition: border-color 0.3s;
+}
+
+.card:hover .sso {
+  border-color: var(--ink);
+}
+
+.or {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.inputRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.inputRow em,
+.build {
+  font-style: normal;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.build {
+  width: 100%;
+  border-radius: 999px;
+}
+
+.prompt {
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sheet-2);
+  border: 1px solid var(--line);
+}
+
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chips i {
+  font-style: normal;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+
+.medal {
+  transition: transform 0.7s var(--ease);
+}
+
+.card:hover .medal {
+  transform: rotate(-14deg) scale(1.08);
+}
+
+.sub {
+  margin-top: -6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.progress > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.progress > i {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress > i > i {
+  display: block;
+  height: 100%;
+  width: 78%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lime-deep), var(--lime));
+  transform-origin: left;
+  transform: scaleX(0.2);
+  transition: transform 1.4s var(--ease) 0.3s;
+}
+
+:global(.is-in) .progress > i > i {
+  transform: scaleX(1);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}

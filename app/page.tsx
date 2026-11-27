@@ -5,6 +5,7 @@ import Logos from "@/components/Logos";
 import Stats from "@/components/Stats";
 import Features from "@/components/Features";
 import Integrations from "@/components/Integrations";
+import Steps from "@/components/Steps";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <Stats />
         <Features />
         <Integrations />
+        <Steps />
       </main>
     </>
   );
