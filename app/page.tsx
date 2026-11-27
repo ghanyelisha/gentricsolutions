@@ -11,6 +11,7 @@ import CustomBanner from "@/components/CustomBanner";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import FinalCta from "@/components/FinalCta";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
         <Faq />
         <FinalCta />
       </main>
+      <Footer />
     </>
   );
 }
