@@ -9,6 +9,7 @@ import Steps from "@/components/Steps";
 import Pricing from "@/components/Pricing";
 import CustomBanner from "@/components/CustomBanner";
 import Testimonials from "@/components/Testimonials";
+import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Pricing />
         <CustomBanner />
         <Testimonials />
+        <Faq />
       </main>
     </>
   );
