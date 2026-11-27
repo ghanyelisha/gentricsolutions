@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Bento from "@/components/Bento";
 import Logos from "@/components/Logos";
 import Stats from "@/components/Stats";
+import Features from "@/components/Features";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <Bento />
         <Logos />
         <Stats />
+        <Features />
       </main>
     </>
   );

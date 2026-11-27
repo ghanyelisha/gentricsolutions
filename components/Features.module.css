@@ -1,0 +1,346 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 10px;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-m);
+  border-color: var(--line-2);
+}
+
+.wide1 {
+  grid-column: span 3;
+}
+
+.wide2 {
+  grid-column: span 3;
+}
+
+.stage {
+  position: relative;
+  height: 230px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--line-2) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--sheet-2);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.stage > * {
+  width: 100%;
+  max-width: 380px;
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .stage > * {
+  transform: scale(1.025);
+}
+
+.copy {
+  padding: 18px 12px 12px;
+}
+
+.copy h3 {
+  font-size: 18px;
+}
+
+.copy p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+/* Workflow mock */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flowTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.node svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--blue);
+}
+
+.nodeAi svg {
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
+}
+
+.link {
+  width: 60px;
+  height: 1px;
+  margin-bottom: 18px;
+  background: repeating-linear-gradient(90deg, var(--ink-2) 0 4px, transparent 4px 8px);
+  background-size: 16px 1px;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+.flowList {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-s);
+}
+
+.flowList > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.flowList > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.flowList p {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.flowList b {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.flowList small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.flowList em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lime);
+}
+
+.flowList em.pending {
+  background: #e8eeff;
+  color: #2f54c8;
+}
+
+.dotLime,
+.dotBlue {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime-deep);
+}
+
+.dotBlue {
+  background: var(--blue);
+}
+
+/* Team mock */
+.team {
+  position: relative;
+  height: 170px;
+}
+
+.pin {
+  position: absolute;
+  translate: -50% -50%;
+  animation: float 4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(var(--line-2), transparent);
+}
+
+.pin i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-m);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.teamTag {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Schedule mock */
+.sched,
+.insights {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow-s);
+}
+
+.sched {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 7px;
+}
+
+.schedHead {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.schedHead b {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.schedHead small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.days {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.bar {
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.4s var(--ease);
+}
+
+.card:hover .bar:nth-of-type(odd) {
+  transform: translateX(4px);
+}
+
+/* Insights mock */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 110px;
+  margin-top: 8px;
+}
+
+.bars span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #c6e65a, #e8f6bb);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease) var(--d), filter 0.3s;
+}
+
+.bars span:last-child {
+  background: linear-gradient(180deg, var(--ink), #3c4038);
+}
+
+.card:hover .bars span {
+  transform: scaleY(1.06);
+}
+
+@media (max-width: 960px) {
+  .card,
+  .wide1,
+  .wide2 {
+    grid-column: span 3;
+  }
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card,
+  .wide1,
+  .wide2,
+  .card:last-child {
+    grid-column: auto;
+  }
+}
