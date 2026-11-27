@@ -1,0 +1,69 @@
+.banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: -48px;
+  margin-bottom: clamp(72px, 10vw, 128px);
+  padding: 28px 32px;
+  border-radius: var(--radius-l);
+  background: var(--night);
+  color: #fff;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.copy h3 {
+  font-size: 22px;
+}
+
+.copy p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #9aa092;
+  max-width: 52ch;
+}
+
+.btn {
+  position: relative;
+  z-index: 1;
+}
+
+.pixels {
+  position: absolute;
+  right: 220px;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 22px);
+  grid-auto-rows: 22px;
+}
+
+.pixels i:nth-child(3n + 1) {
+  background: #2a2e25;
+}
+
+.pixels i:nth-child(4n + 2) {
+  background: #3a3f33;
+}
+
+.pixels i {
+  transition: background 0.4s;
+}
+
+.banner:hover .pixels i:nth-child(5n) {
+  background: var(--lime);
+}
+
+@media (max-width: 760px) {
+  .pixels {
+    right: 0;
+    opacity: 0.6;
+  }
+}

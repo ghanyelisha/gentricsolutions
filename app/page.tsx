@@ -7,6 +7,7 @@ import Features from "@/components/Features";
 import Integrations from "@/components/Integrations";
 import Steps from "@/components/Steps";
 import Pricing from "@/components/Pricing";
+import CustomBanner from "@/components/CustomBanner";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <Integrations />
         <Steps />
         <Pricing />
+        <CustomBanner />
       </main>
     </>
   );
